@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Management</title>
+</head>
+<body>
+    <h1>Student Marks Management</h1>
+    <div id="output"></div>
+
+    <script>
+        // Marks of 5 students
+        let marks = [78, 45, 32, 90, 65];
+
+        // Display all original marks using forEach()
+        let originalText = "<p>Original Marks: ";
+        marks.forEach(function(mark) {
+            originalText += mark + " ";
+        });
+        originalText += "</p>";
+
+        document.getElementById("output").innerHTML = originalText;
+
+        // Display marks of students who passed
+        let passedStudents = marks.filter(function(mark) {
+            return mark >= 40;
+        });
+
+        document.getElementById("output").innerHTML +=
+            "<p>Passed Students: " + passedStudents.join(", ") + "</p>";
+
+        // Add 5 grace marks to every student
+        let updatedMarks = marks.map(function(mark) {
+            return mark + 5;
+        });
+
+        document.getElementById("output").innerHTML +=
+            "<p>Updated Marks: " + updatedMarks.join(", ") + "</p>";
+
+        // Calculate average using reduce()
+        function calculateAverage(numbers) {
+            let total = numbers.reduce(function(sum, mark) {
+                return sum + mark;
+            }, 0);
+
+            return total / numbers.length;
+        }
+
+        let average = calculateAverage(marks);
+
+        document.getElementById("output").innerHTML +=
+            "<p>Average Marks: " + average + "</p>";
+
+    </script>
+</body>
+</html>
